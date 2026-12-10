@@ -1,13 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --- GSAP INTRO TIMELINE ---
     const introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    
+
     // Set initial states to avoid flash of content
     gsap.set('.avatar-container', { scale: 0.7, opacity: 0, rotate: -15 });
     gsap.set('.profile-info > *', { y: 25, opacity: 0 });
     gsap.set('.bento-card', { y: 45, opacity: 0, rotateX: 12 });
     gsap.set('.profile-footer', { y: 15, opacity: 0 });
-    
+
     introTl
         .to('.avatar-container', { scale: 1, opacity: 1, rotate: 0, duration: 1.2, ease: 'elastic.out(1, 0.6)' })
         .to('.profile-info > *', { y: 0, opacity: 1, duration: 0.8, stagger: 0.12 }, '-=0.8')
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const rect = avatarContainer.getBoundingClientRect();
             const x = e.clientX - rect.left - (rect.width / 2);
             const y = e.clientY - rect.top - (rect.height / 2);
-            
+
             gsap.to(avatarContainer, {
                 x: x * 0.35,
                 y: y * 0.35,
@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ease: 'power2.out'
             });
         });
-        
+
         avatarContainer.addEventListener('mouseleave', () => {
             gsap.to(avatarContainer, {
                 x: 0,
@@ -70,13 +70,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
-            
+
             const normalizeX = (x / rect.width) - 0.5;
             const normalizeY = (y / rect.height) - 0.5;
-            
+
             card.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
             card.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
-            
+
             gsap.to(card, {
                 rotateY: normalizeX * 15,
                 rotateX: -normalizeY * 15,
@@ -84,16 +84,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 ease: 'power2.out',
                 duration: 0.3
             });
-            
+
             const icon = card.querySelector('.card-icon-wrapper');
             const content = card.querySelector('.card-content');
             const arrow = card.querySelector('.card-arrow');
-            
+
             if (icon) gsap.to(icon, { x: normalizeX * 8, y: normalizeY * 8, z: 20, duration: 0.3, ease: 'power2.out' });
             if (content) gsap.to(content, { x: normalizeX * 5, y: normalizeY * 5, z: 12, duration: 0.3, ease: 'power2.out' });
             if (arrow) gsap.to(arrow, { x: normalizeX * 7, y: normalizeY * 7, z: 18, duration: 0.3, ease: 'power2.out' });
         });
-        
+
         card.addEventListener('mouseleave', () => {
             gsap.to(card, {
                 rotateY: 0,
@@ -101,11 +101,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 ease: 'power3.out',
                 duration: 0.5
             });
-            
+
             const icon = card.querySelector('.card-icon-wrapper');
             const content = card.querySelector('.card-content');
             const arrow = card.querySelector('.card-arrow');
-            
+
             if (icon) gsap.to(icon, { x: 0, y: 0, z: 0, duration: 0.5, ease: 'power3.out' });
             if (content) gsap.to(content, { x: 0, y: 0, z: 0, duration: 0.5, ease: 'power3.out' });
             if (arrow) gsap.to(arrow, { x: 0, y: 0, z: 0, duration: 0.5, ease: 'power3.out' });
@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function triggerHapticTick() {
         if (!soundEnabled) return;
         initAudioContext();
-        
+
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.connect(gain);
@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function triggerHapticPop() {
         if (!soundEnabled) return;
         initAudioContext();
-        
+
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.connect(gain);
